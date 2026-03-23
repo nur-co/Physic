@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#000308"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Aesthetic Mode</title>
+<link rel="manifest" href="manifest.json"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:#000;overflow:hidden;font-family:'Rajdhani',sans-serif;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:#00b4ff22;border-radius:10px;}
+@keyframes flicker{0%,100%{opacity:1}93%{opacity:.8}97%{opacity:.9}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 8px #00b4ff33,inset 0 0 8px #00b4ff0a}50%{box-shadow:0 0 20px #00b4ff66,inset 0 0 16px #00b4ff18}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(800%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes alertIn{0%{opacity:0;transform:scale(.85);filter:blur(6px)}60%{transform:scale(1.02)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes xpPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}20%{opacity:1;transform:translate(-50%,-80%) scale(1.1)}80%{opacity:1;transform:translate(-50%,-100%) scale(1)}100%{opacity:0;transform:translate(-50%,-130%) scale(.9)}}
+@keyframes borderRun{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes levelUp{0%{opacity:0;transform:scale(.5)}60%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes streakFlame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+@keyframes barFill{from{width:0%}}
+@keyframes completeFlash{0%{background:#001a0e}40%{background:#003020}100%{background:#001810}}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes winPulse{0%,100%{text-shadow:0 0 20px #ffd700}50%{text-shadow:0 0 60px #ffd700,0 0 100px #ffd70066}}
+.sys-panel{border:1px solid #0a3a6e;background:linear-gradient(135deg,#020d1a,#010810);border-radius:4px;position:relative;overflow:hidden;animation:glow-pulse 3s ease-in-out infinite;}
+.sys-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#00b4ff,transparent);animation:borderRun 3s linear infinite;background-size:200%;}
+.quest-item{transition:all .25s ease;cursor:pointer;border:1px solid #0a2a45;border-radius:3px;padding:12px 14px;background:#010c18;margin-bottom:8px;position:relative;overflow:hidden;}
+.quest-item:hover{border-color:#00b4ff44;background:#021525;}
+.quest-item.done{border-color:#00ff8844;background:#001810;animation:completeFlash .5s ease;}
+.quest-item::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,#00b4ff,#0055aa);border-radius:2px 0 0 2px;}
+.quest-item.done::after{background:linear-gradient(180deg,#00ff88,#00aa44);}
+.tab-btn{transition:all .2s ease;}
+.tab-btn:hover{background:#ffffff08!important;}
+.tab-btn.active{border-bottom:2px solid #00b4ff!important;}
+.diet-card{transition:all .2s ease;cursor:pointer;}
+.diet-card:hover{transform:translateY(-2px);border-color:#00b4ff66!important;}
+.badge-card{transition:all .3s ease;}
+.badge-card:hover{transform:scale(1.04);}
+.btn-sys{background:linear-gradient(135deg,#001a3a,#00102a);border:1px solid #00b4ff55;color:#00b4ff;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:2px;padding:12px 20px;cursor:pointer;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.btn-sys:hover{background:#00b4ff12;border-color:#00b4ff;box-shadow:0 0 18px #00b4ff44;}
+.btn-complete{background:linear-gradient(135deg,#001a0e,#000d08);border:1px solid #00ff8844;color:#00ff88;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:2px;padding:10px 14px;cursor:pointer;border-radius:3px;transition:all .2s;width:100%;}
+.btn-complete:hover{border-color:#00ff88;box-shadow:0 0 14px #00ff8844;}
+.btn-red{background:linear-gradient(135deg,#1a0010,#0d0008);border:1px solid #ff004444;color:#ff4444;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:2px;padding:10px 14px;cursor:pointer;border-radius:3px;transition:all .2s;}
+.btn-red:hover{border-color:#ff4444;box-shadow:0 0 14px #ff444444;}
+.input-sys{background:#010c18;border:1px solid #0a3a6e;border-radius:3px;padding:12px 14px;color:#fff;font-family:'Share Tech Mono',monospace;font-size:13px;width:100%;outline:none;transition:border-color .2s;}
+.input-sys:focus{border-color:#00b4ff66;}
+.scanline{position:absolute;width:100%;height:60px;background:linear-gradient(transparent,#00b4ff06,transparent);pointer-events:none;animation:scan 5s linear infinite;}
+.level-badge{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:2px;padding:3px 8px;border:1px solid;border-radius:2px;}
+.rank-glow{animation:winPulse 2s ease-in-out infinite;}
+#app{font-family:'Rajdhani',sans-serif;background:#000005;height:100vh;display:flex;justify-content:center;}
+#main-wrap{width:100%;max-width:420px;height:100vh;background:#000308;position:relative;overflow-x:hidden;display:flex;flex-direction:column;}
+#content{flex:1;overflow-y:auto;position:relative;z-index:1;padding-bottom:64px;}
+#tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#000308;border-top:1px solid #0a1a2a;display:flex;z-index:100;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main-wrap">
+    <div id="overlay-atm" style="position:fixed;inset:0;max-width:420px;background-image:radial-gradient(ellipse at 50% -10%,#00b4ff08 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,#00336608,transparent 50%);pointer-events:none;z-index:0;"></div>
+    <div id="overlay-grid" style="position:fixed;inset:0;max-width:420px;background-image:linear-gradient(#0a1a2a0a 1px,transparent 1px),linear-gradient(90deg,#0a1a2a0a 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0;"></div>
+    <div id="xp-pop" style="display:none;position:fixed;top:50%;left:50%;z-index:999;pointer-events:none;font-family:'Orbitron',sans-serif;color:#ffd700;font-size:24px;font-weight:900;text-shadow:0 0 30px #ffd700;animation:xpPop 1.6s ease forwards;letter-spacing:3px;"></div>
+    <div id="levelup-screen" style="display:none;position:fixed;inset:0;max-width:420px;background:#00000099;backdrop-filter:blur(6px);z-index:900;align-items:center;justify-content:center;flex-direction:column;animation:alertIn .4s ease;"></div>
+    <div id="win-screen" style="display:none;position:fixed;inset:0;max-width:420px;background:#00000099;backdrop-filter:blur(6px);z-index:850;align-items:center;justify-content:center;padding:20px;animation:alertIn .5s ease;"></div>
+    <div id="alert-screen" style="display:none;position:fixed;inset:0;max-width:420px;background:#00000099;backdrop-filter:blur(6px);z-index:800;align-items:center;justify-content:center;padding:20px;animation:alertIn .5s ease;"></div>
+    <div id="onboard-screen" style="display:none;font-family:'Orbitron',sans-serif;background:#000308;min-height:100vh;justify-content:center;align-items:center;padding:20px;position:fixed;inset:0;z-index:1000;"></div>
+    <div id="topbar" style="display:none;position:relative;z-index:1;padding:14px 16px 10px;border-bottom:1px solid #0a1a2a;justify-content:space-between;align-items:center;flex-shrink:0;"></div>
+    <div id="content"></div>
+    <div id="tabbar"></div>
+  </div>
+</div>
+
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────────────────────
+const FOODS = [
+  {id:"rice",   name:"Rice 🍚",    cal:206, protein:4.3,  unit:"1 cup"},
+  {id:"egg",    name:"Egg 🥚",     cal:78,  protein:6,    unit:"1 piece"},
+  {id:"chicken",name:"Chicken 🍗", cal:165, protein:31,   unit:"100g"},
+  {id:"dal",    name:"Dal 🫘",     cal:116, protein:9,    unit:"1 cup"},
+  {id:"milk",   name:"Milk 🥛",    cal:103, protein:8,    unit:"1 cup"},
+  {id:"banana", name:"Banana 🍌",  cal:89,  protein:1.1,  unit:"1 piece"},
+  {id:"fish",   name:"Fish 🐟",    cal:140, protein:22,   unit:"100g"},
+  {id:"bread",  name:"Bread 🍞",   cal:79,  protein:2.7,  unit:"1 slice"},
+];
+
+const WORKOUT_PLANS = {
+  push:[
+    {name:"Push-ups",        sets:"4×12",  muscle:"Chest",     xp:30},
+    {name:"Dumbbell Press",  sets:"3×10",  muscle:"Chest",     xp:30},
+    {name:"Pike Push-up",    sets:"3×10",  muscle:"Shoulders", xp:25},
+    {name:"Dumbbell Curl",   sets:"3×12",  muscle:"Biceps",    xp:25},
+    {name:"Tricep Dip",      sets:"3×10",  muscle:"Triceps",   xp:20},
+    {name:"Plank",           sets:"3×30s", muscle:"Core",      xp:20},
+  ],
+  pull:[
+    {name:"Dumbbell Row",    sets:"4×10",  muscle:"Back",      xp:30},
+    {name:"Dumbbell Deadlift",sets:"3×12", muscle:"Back",      xp:30},
+    {name:"Dumbbell Curl",   sets:"4×12",  muscle:"Biceps",    xp:25},
+    {name:"Rear Delt Fly",   sets:"3×12",  muscle:"Shoulders", xp:25},
+    {name:"Hammer Curl",     sets:"3×10",  muscle:"Arms",      xp:20},
+    {name:"Plank",           sets:"3×30s", muscle:"Core",      xp:20},
+  ],
+  legs:[
+    {name:"Dumbbell Squat",  sets:"4×15",  muscle:"Quads",     xp:30},
+    {name:"Romanian Deadlift",sets:"3×12", muscle:"Hamstrings",xp:30},
+    {name:"Dumbbell Lunge",  sets:"3×10",  muscle:"Legs",      xp:25},
+    {name:"Calf Raise",      sets:"3×20",  muscle:"Calves",    xp:20},
+    {name:"Plank",           sets:"4×40s", muscle:"Core",      xp:25},
+    {name:"Leg Raise",       sets:"3×15",  muscle:"Abs",       xp:20},
+  ],
+};
+
+const DAILY_QUESTS = [
+  {id:"q1",cat:"STRENGTH",title:"Complete Workout",   desc:"Finish all exercises in today's plan",   xp:80, diff:"E-RANK"},
+  {id:"q2",cat:"NUTRITION",title:"Protein Mission",   desc:"3 eggs + 1 cup milk minimum",            xp:60, diff:"F-RANK"},
+  {id:"q3",cat:"NUTRITION",title:"Calorie Goal",      desc:"Hit 2200–2500 kcal today",               xp:60, diff:"F-RANK"},
+  {id:"q4",cat:"HABIT",    title:"Water Mission",     desc:"Drink 8+ glasses of water",              xp:40, diff:"F-RANK"},
+  {id:"q5",cat:"HABIT",    title:"Sleep 7-8h",        desc:"Log that you slept properly",            xp:40, diff:"F-RANK"},
+  {id:"q6",cat:"CORE",     title:"100 Plank Seconds", desc:"Total 100s of plank across the day",     xp:50, diff:"E-RANK"},
+];
+
+const LEVELS = [
+  {lvl:1, title:"Beginner",  xpNeeded:0,     rank:"F-RANK"},
+  {lvl:2, title:"Rookie",    xpNeeded:500,   rank:"F-RANK"},
+  {lvl:3, title:"Fighter",   xpNeeded:1200,  rank:"E-RANK"},
+  {lvl:4, title:"Warrior",   xpNeeded:2500,  rank:"E-RANK"},
+  {lvl:5, title:"Active",    xpNeeded:4500,  rank:"D-RANK"},
+  {lvl:6, title:"Iron",      xpNeeded:7000,  rank:"D-RANK"},
+  {lvl:7, title:"Beast",     xpNeeded:10000, rank:"C-RANK"},
+  {lvl:8, title:"Elite",     xpNeeded:14000, rank:"B-RANK"},
+  {lvl:9, title:"Legend",    xpNeeded:20000, rank:"A-RANK"},
+  {lvl:10,title:"Aesthetic", xpNeeded:30000, rank:"S-RANK"},
+];
+
+const BADGES = [
+  {id:"b1",icon:"🔥",name:"First Blood",  cond:s=>s.totalXp>=100,    desc:"Earn 100 XP"},
+  {id:"b2",icon:"⚡",name:"7-Day Streak", cond:s=>s.streak>=7,        desc:"7 day streak"},
+  {id:"b3",icon:"💪",name:"Iron Will",    cond:s=>s.totalXp>=2500,    desc:"Earn 2500 XP"},
+  {id:"b4",icon:"🎯",name:"Quest Master", cond:s=>s.questsDone>=30,   desc:"30 quests done"},
+  {id:"b5",icon:"🏆",name:"Month One",    cond:s=>s.day>=30,          desc:"Day 30 reached"},
+  {id:"b6",icon:"👑",name:"Aesthetic",    cond:s=>s.level>=10,        desc:"Reach Level 10"},
+];
+
+const CAT_COLOR={STRENGTH:"#00b4ff",CORE:"#ff6b00",NUTRITION:"#00ff88",HABIT:"#aa88ff"};
+const DIFF_COLOR={"F-RANK":"#888","E-RANK":"#4a9eff","D-RANK":"#aa44ff"};
+const STORAGE_KEY="aesthetic_mode_v3";
+const CAL_TARGET=2800, PROTEIN_TARGET=140;
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let state=null, currentTab="home", expandedQuest=null;
+let restTimer=0, restInterval=null;
+
+function todayStr(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function getPrevDay(dateStr){
+  const d=new Date(dateStr); d.setDate(d.getDate()-1);
+  return d.toISOString().slice(0,10);
+}
+function getDayNum(startDate){
+  const [sy,sm,sd]=startDate.split("-").map(Number);
+  const start=new Date(sy,sm-1,sd);
+  const now=new Date(); const nowM=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.max(1,Math.floor((nowM-start)/86400000)+1);
+}
+function getWorkoutType(day){return["push","pull","legs"][(day-1)%3];}
+function buildInitialState(name){
+  const today=todayStr();
+  return{name,startDate:today,lastActiveDate:today,day:1,totalXp:0,level:1,streak:0,questsDone:0,
+    workoutDone:{},questsDoneToday:{},foodLog:{},weightLog:[],waterDone:false,sleepDone:false,lastWeightEntry:null};
+}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(r)return JSON.parse(r);}catch(e){}return null;}
+
+// ── COMPUTED ───────────────────────────────────────────────────────────────
+function getCurrentLevel(){return LEVELS.find(l=>l.lvl===state.level)||LEVELS[0];}
+function getNextLevel(){return LEVELS.find(l=>l.lvl===state.level+1)||null;}
+function getXpPct(){
+  const cur=getCurrentLevel(), nxt=getNextLevel();
+  const xpFor=nxt?nxt.xpNeeded:99999;
+  return Math.min(((state.totalXp-cur.xpNeeded)/((xpFor-cur.xpNeeded)||1))*100,100);
+}
+function getTodayExercises(){return WORKOUT_PLANS[getWorkoutType(state.day)];}
+function getTotalCal(){return Object.entries(state.foodLog).reduce((a,[id,cnt])=>{const f=FOODS.find(x=>x.id===id);return a+(f?f.cal*cnt:0);},0);}
+function getTotalProtein(){return Object.entries(state.foodLog).reduce((a,[id,cnt])=>{const f=FOODS.find(x=>x.id===id);return a+(f?f.protein*cnt:0);},0);}
+function getQuestsDoneCount(){return Object.keys(state.questsDoneToday).length;}
+function getWorkoutDoneCount(){return getTodayExercises().filter(e=>state.workoutDone[e.name]).length;}
+function isWorkoutComplete(){return getTodayExercises().every(e=>state.workoutDone[e.name]);}
+function isAllQuestsDone(){return getQuestsDoneCount()===DAILY_QUESTS.length;}
+
+// ── XP / LEVEL ─────────────────────────────────────────────────────────────
+function gainXp(amount){
+  state.totalXp+=amount;
+  const newLvl=LEVELS.reduce((acc,l)=>state.totalXp>=l.xpNeeded?l.lvl:acc,1);
+  if(newLvl>state.level){state.level=newLvl;showLevelUp();}
+  showXpPop("+"+amount+" XP");
+  saveState(); renderTopbar(); renderContent();
+}
+
+function showXpPop(txt){
+  const el=document.getElementById("xp-pop");
+  el.textContent=txt; el.style.display="block"; el.style.animation="none";
+  void el.offsetWidth; el.style.animation="xpPop 1.6s ease forwards";
+  setTimeout(()=>el.style.display="none",1600);
+}
+
+function showLevelUp(){
+  const el=document.getElementById("levelup-screen");
+  const cur=getCurrentLevel();
+  el.innerHTML=`
+    <div style="font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:6px;color:#00b4ff;margin-bottom:12px;">S Y S T E M</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:40px;font-weight:900;color:#ffd700;letter-spacing:4px;text-shadow:0 0 50px #ffd700;animation:levelUp .5s ease">LEVEL UP!</div>
+    <div style="font-family:'Share Tech Mono',monospace;color:#00b4ff;margin-top:10px;font-size:16px;letter-spacing:2px;">LVL ${state.level-1} → LVL ${state.level}</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:14px;color:#ffd700aa;margin-top:6px;letter-spacing:2px;">${cur.title.toUpperCase()}</div>`;
+  el.style.display="flex";
+  setTimeout(()=>el.style.display="none",3000);
+}
+
+// ── BOOT ────────────────────────────────────────────────────────────────────
+window.addEventListener("DOMContentLoaded",()=>{
+  const saved=loadState();
+  if(saved){
+    state=saved;
+    const today=todayStr();
+    if(state.lastActiveDate!==today){
+      const missed=state.lastActiveDate!==getPrevDay(today);
+      state={...state,day:getDayNum(state.startDate),lastActiveDate:today,
+        workoutDone:{},questsDoneToday:{},foodLog:{},waterDone:false,sleepDone:false,
+        streak:missed?0:state.streak};
+      saveState();
+    }
+    renderApp();
+    showDailyAlert();
+  } else {
+    renderOnboard();
+  }
+});
+
+// ── ONBOARD ─────────────────────────────────────────────────────────────────
+function renderOnboard(){
+  const el=document.getElementById("onboard-screen");
+  el.style.display="flex";
+  el.innerHTML=`
+    <div style="position:fixed;inset:0;background-image:linear-gradient(#0a1a2a0a 1px,transparent 1px),linear-gradient(90deg,#0a1a2a0a 1px,transparent 1px);background-size:30px 30px;pointer-events:none;"></div>
+    <div style="width:100%;max-width:420px;">
+      <div class="sys-panel" style="padding:40px 28px;text-align:center;animation:alertIn .6s ease;">
+        <div class="scanline"></div>
+        <div style="font-size:9px;letter-spacing:6px;color:#00b4ff66;margin-bottom:16px;">— SYSTEM INITIALIZATION —</div>
+        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:4px;margin-bottom:4px;line-height:1.2;">AESTHETIC<br/>MODE</div>
+        <div style="font-size:9px;letter-spacing:4px;color:#ffd70088;margin-bottom:32px;">90-DAY TRANSFORMATION SYSTEM</div>
+        <div style="text-align:left;margin-bottom:24px;">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#00b4ff66;letter-spacing:3px;margin-bottom:8px;">▶ ENTER CALLSIGN</div>
+          <input class="input-sys" id="onboard-name" placeholder="Your name..." style="font-size:16px;padding:14px;" onkeydown="if(event.key==='Enter')startApp()"/>
+        </div>
+        <div style="background:#010c18;border:1px solid #0a3a6e;border-radius:3px;padding:16px;margin-bottom:24px;text-align:left;">
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#ffd70088;margin-bottom:10px;">YOUR MISSION:</div>
+          ${["Height: 5'7\" | Current: 58kg","Goal: 70kg Lean & Aesthetic V-taper","Equipment: Dumbbells @ Home","Duration: 90 Days Challenge"]
+            .map(t=>`<div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:#4a7a9f;margin-bottom:6px;">▸ ${t}</div>`).join("")}
+        </div>
+        <button class="btn-sys" style="width:100%;padding:16px;font-size:12px;" onclick="startApp()">▶ INITIALIZE SYSTEM</button>
+      </div>
+    </div>`;
+}
+
+function startApp(){
+  const nm=document.getElementById("onboard-name");
+  if(!nm||!nm.value.trim())return;
+  state=buildInitialState(nm.value.trim());
+  saveState();
+  document.getElementById("onboard-screen").style.display="none";
+  renderApp();
+  showDailyAlert();
+}
+
+// ── APP SHELL ────────────────────────────────────────────────────────────────
+function renderApp(){
+  renderTopbar();
+  renderTabbar();
+  renderContent();
+}
+
+function renderTopbar(){
+  const tb=document.getElementById("topbar");
+  tb.style.display="flex";
+  tb.innerHTML=`
+    <div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:9px;color:#00b4ff55;letter-spacing:4px;">SYSTEM</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;color:#fff;letter-spacing:2px;">AESTHETIC MODE</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;">DAY ${state.day} / 90</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#ff6b00;">🔥 ${state.streak} STREAK</div>
+    </div>`;
+}
+
+function renderTabbar(){
+  const TABS=[{id:"home",icon:"⊞",label:"HOME"},{id:"workout",icon:"⚡",label:"TRAIN"},{id:"diet",icon:"🥗",label:"DIET"},{id:"quests",icon:"⚔️",label:"QUESTS"},{id:"stats",icon:"📈",label:"STATS"},{id:"profile",icon:"👤",label:"PROFILE"}];
+  const tb=document.getElementById("tabbar");
+  tb.innerHTML=TABS.map(t=>`
+    <button class="tab-btn${currentTab===t.id?" active":""}" onclick="switchTab('${t.id}')"
+      style="flex:1;padding:10px 0 6px;background:none;border:none;border-bottom:2px solid ${currentTab===t.id?"#00b4ff":"transparent"};cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:${currentTab===t.id?"#00b4ff":"#444"};transition:all .2s;">
+      <span style="font-size:16px;">${t.icon}</span>
+      <span style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:1px;">${t.label}</span>
+    </button>`).join("");
+}
+
+function switchTab(id){currentTab=id;renderTabbar();renderContent();document.getElementById("content").scrollTop=0;}
+
+function renderContent(){
+  const c=document.getElementById("content");
+  if(currentTab==="home")     c.innerHTML=renderHome();
+  else if(currentTab==="workout") c.innerHTML=renderWorkout();
+  else if(currentTab==="diet")    c.innerHTML=renderDiet();
+  else if(currentTab==="quests")  c.innerHTML=renderQuests();
+  else if(currentTab==="stats")   c.innerHTML=renderStats();
+  else if(currentTab==="profile") c.innerHTML=renderProfile();
+}
+
+// ── DAILY ALERT ──────────────────────────────────────────────────────────────
+function showDailyAlert(){
+  const wtype=getWorkoutType(state.day).toUpperCase();
+  const el=document.getElementById("alert-screen");
+  el.style.display="flex";
+  el.innerHTML=`
+    <div class="sys-panel" style="width:100%;padding:28px 24px;text-align:center;">
+      <div class="scanline"></div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:6px;color:#00b4ff88;margin-bottom:20px;">— SYSTEM NOTIFICATION —</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:3px;margin-bottom:6px;line-height:1.3;">DAY ${state.day}<br/>QUEST ARRIVED</div>
+      <div style="width:40px;height:1px;background:#00b4ff44;margin:16px auto;"></div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:#00b4ff88;line-height:1.8;margin-bottom:20px;">
+        Today: <span style="color:#ffd700;">${wtype} DAY</span><br/>
+        No excuses. <span style="color:#ff4444;">Miss = Streak break.</span>
+      </div>
+      <div style="background:#010c18;border:1px solid #0a3a6e;border-radius:3px;padding:12px;margin-bottom:20px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#00b4ff66;margin-bottom:4px;">TODAY'S MAX REWARD</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:22px;color:#ffd700;">460 XP</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#555;margin-top:2px;">Complete all quests + workout</div>
+      </div>
+      <button class="btn-sys" style="width:100%;padding:14px;" onclick="document.getElementById('alert-screen').style.display='none'">▶ QUEST ACCEPT</button>
+    </div>`;
+}
+
+// ── WIN SCREEN ───────────────────────────────────────────────────────────────
+function showWinScreen(){
+  const el=document.getElementById("win-screen");
+  const xpEarned=getWorkoutDoneCount()*30+getQuestsDoneCount()*40;
+  el.style.display="flex";
+  el.innerHTML=`
+    <div class="sys-panel" style="width:100%;padding:32px 24px;text-align:center;border:1px solid #ffd70044;">
+      <div class="scanline"></div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:6px;color:#ffd70088;margin-bottom:16px;">— DAILY WIN —</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:#ffd700;letter-spacing:3px;margin-bottom:6px;animation:winPulse 2s infinite;">MISSION<br/>COMPLETE</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:#00b4ff;margin-bottom:20px;">You're ${Math.round((state.day/90)*100)}% closer to Aesthetic Body 🔥</div>
+      <div style="background:#010c18;border:1px solid #ffd70033;border-radius:3px;padding:16px;margin-bottom:20px;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#ffd70088;margin-bottom:8px;">TODAY'S STATS</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:22px;color:#ffd700;">+${xpEarned} XP</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#555;margin-top:4px;">Day ${state.day} · Streak ${state.streak}</div>
+      </div>
+      <button class="btn-sys" style="width:100%;padding:14px;" onclick="document.getElementById('win-screen').style.display='none'">▶ CONTINUE</button>
+    </div>`;
+}
+
+// ── REST TIMER ───────────────────────────────────────────────────────────────
+function startRestTimer(){
+  restTimer=60;
+  if(restInterval)clearInterval(restInterval);
+  restInterval=setInterval(()=>{
+    restTimer--;
+    const el=document.getElementById("rest-timer-val");
+    if(el)el.textContent=formatTime(restTimer);
+    if(restTimer<=0){clearInterval(restInterval);renderContent();}
+  },1000);
+  renderContent();
+}
+function formatTime(s){return`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;}
+
+// ── HOME TAB ─────────────────────────────────────────────────────────────────
+function renderHome(){
+  const cur=getCurrentLevel(), nxt=getNextLevel();
+  const xpFor=nxt?nxt.xpNeeded:99999;
+  const xpPct=getXpPct();
+  const exs=getTodayExercises();
+  const wdCount=getWorkoutDoneCount();
+  const totalCal=getTotalCal();
+  const qdCount=getQuestsDoneCount();
+  const overallPct=Math.round((wdCount/exs.length*.4+Math.min(totalCal/CAL_TARGET,1)*.3+qdCount/DAILY_QUESTS.length*.3)*100);
+  const wtype=getWorkoutType(state.day).toUpperCase();
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 0;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#00b4ff55;margin-bottom:4px;">DAY ${state.day} / 90 — MISSION ACTIVE</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:#fff;letter-spacing:3px;line-height:1;">${state.name.toUpperCase()}</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:#00b4ff88;margin-top:2px;">${cur.rank} · ${cur.title.toUpperCase()}</div>
+    </div>
+
+    <div style="margin:12px 14px;" class="sys-panel">
+      <div class="scanline"></div>
+      <div style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:4px;color:#ffd70088;">◆ TODAY'S PROGRESS</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:${overallPct>=100?"#ffd700":"#00b4ff"};">${overallPct}%</div>
+        </div>
+        <div style="height:8px;background:#010c18;border-radius:2px;border:1px solid #0a2a45;overflow:hidden;margin-bottom:14px;">
+          <div style="height:100%;width:${overallPct}%;background:linear-gradient(90deg,#0044aa,#00b4ff,#00ff88);transition:width .8s ease;box-shadow:0 0 10px #00b4ff88;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          ${[{label:"WORKOUT",val:`${wdCount}/${exs.length}`,pct:wdCount/exs.length*100,color:"#00b4ff"},
+             {label:"CALORIES",val:`${Math.round(totalCal)}`,pct:Math.min(totalCal/CAL_TARGET*100,100),color:"#ff6b00"},
+             {label:"QUESTS",val:`${qdCount}/${DAILY_QUESTS.length}`,pct:qdCount/DAILY_QUESTS.length*100,color:"#00ff88"}]
+            .map(s=>`<div style="background:#010c18;border:1px solid #0a2a45;border-radius:3px;padding:10px 8px;">
+              <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-bottom:6px;">${s.label}</div>
+              <div style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:${s.color};margin-bottom:5px;">${s.val}</div>
+              <div style="height:3px;background:#0a1a2a;border-radius:2px;"><div style="height:100%;width:${s.pct}%;background:${s.color};border-radius:2px;transition:width .6s;"></div></div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 12px;">
+      <div class="sys-panel" style="padding:14px;">
+        <div class="scanline"></div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-bottom:4px;">TOTAL XP</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#ffd700;">${state.totalXp}</div>
+        <div style="height:3px;background:#010c18;border-radius:2px;margin-top:8px;">
+          <div style="height:100%;width:${xpPct}%;background:linear-gradient(90deg,#0044aa,#00b4ff);box-shadow:0 0 6px #00b4ff88;border-radius:2px;transition:width .6s;"></div>
+        </div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-top:4px;">LVL ${state.level} → ${state.level+1}</div>
+      </div>
+      <div class="sys-panel" style="padding:14px;">
+        <div class="scanline"></div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-bottom:4px;">STREAK 🔥</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:34px;font-weight:900;color:${state.streak>=7?"#ffd700":"#ff6b00"};animation:streakFlame 2s ease-in-out infinite;">${state.streak}</div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-top:2px;">DAYS</div>
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:12px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#00b4ff55;margin-bottom:8px;">◆ TODAY'S TRAINING</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#fff;letter-spacing:2px;">${wtype} DAY</div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7a9f;margin-top:2px;">${exs.length} exercises · ~45 min</div>
+          </div>
+          <button class="btn-sys" style="padding:10px 16px;font-size:9px;" onclick="switchTab('workout')">TRAIN →</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:12px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#ffd70088;margin-bottom:10px;">◆ 90-DAY TARGETS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          ${[{label:"WEIGHT",now:"58kg",goal:"70kg"},{label:"PUSH-UP",now:"12 reps",goal:"50 reps"},{label:"PHYSIQUE",now:"Slim",goal:"Aesthetic"}]
+            .map(t=>`<div style="background:#010c18;border:1px solid #0a2a45;border-radius:3px;padding:10px 6px;text-align:center;">
+              <div style="font-family:'Share Tech Mono',monospace;font-size:8px;color:#555;margin-bottom:4px;">${t.label}</div>
+              <div style="font-family:'Orbitron',sans-serif;font-size:10px;color:#ff4444;">${t.now}</div>
+              <div style="color:#555;margin:2px 0;font-size:10px;">↓</div>
+              <div style="font-family:'Orbitron',sans-serif;font-size:10px;color:#ffd700;">${t.goal}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:0 14px 16px;" class="sys-panel">
+      <div style="padding:12px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#00b4ff55;margin-bottom:10px;">◆ PROGRESS TIMELINE</div>
+        ${[{week:"Week 1-2",color:"#4a7a9f",txt:"Body gets stronger. Push-up 12 → 20+"},
+           {week:"Month 1", color:"#00b4ff",txt:"Arms visible. Weight 60-61kg."},
+           {week:"Month 2", color:"#aa88ff",txt:"V-taper begins. Weight 64-65kg."},
+           {week:"Month 3", color:"#ffd700",txt:"Weight 68-70kg. Aesthetic ✅"}]
+          .map(p=>`<div style="display:flex;gap:12px;margin-bottom:8px;align-items:flex-start;">
+            <div style="font-family:'Orbitron',sans-serif;font-size:9px;color:${p.color};flex-shrink:0;min-width:64px;">${p.week}</div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#4a7a9f;line-height:1.5;">${p.txt}</div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── WORKOUT TAB ───────────────────────────────────────────────────────────────
+function renderWorkout(){
+  const exs=getTodayExercises();
+  const wtype=getWorkoutType(state.day).toUpperCase();
+  const wdCount=getWorkoutDoneCount();
+  const pct=Math.round(wdCount/exs.length*100);
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 8px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#00b4ff55;">DAY ${state.day} · ${wtype} DAY</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px;margin-top:2px;">TRAINING</div>
+    </div>
+
+    ${restTimer>0?`<div style="margin:0 14px 12px;background:#001a0a;border:1px solid #00ff8844;border-radius:4px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;animation:fadeUp .3s ease;">
+      <div>
+        <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#00ff88;letter-spacing:3px;margin-bottom:4px;">REST TIMER</div>
+        <div id="rest-timer-val" style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:#00ff88;">${formatTime(restTimer)}</div>
+      </div>
+      <button class="btn-complete" style="width:auto;padding:10px 16px;" onclick="restTimer=0;clearInterval(restInterval);renderContent()">SKIP</button>
+    </div>`:""}
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:12px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:3px;color:#00b4ff55;">WORKOUT PROGRESS</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:13px;color:#00b4ff;">${wdCount}/${exs.length}</div>
+        </div>
+        <div style="height:6px;background:#010c18;border:1px solid #0a2a45;border-radius:2px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#0044aa,#00b4ff);box-shadow:0 0 8px #00b4ff88;transition:width .6s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:0 14px;">
+      ${exs.map((ex,i)=>{
+        const done=state.workoutDone[ex.name];
+        return`<div class="sys-panel" style="margin-bottom:10px;border-color:${done?"#00ff8844":"#0a3a6e"};">
+          <div style="padding:14px 16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:36px;height:36px;border-radius:4px;background:${done?"#001a0e":"#010c18"};border:1px solid ${done?"#00ff88":"#0a3a6e"};display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:900;color:${done?"#00ff88":"#00b4ff55"};flex-shrink:0;">${done?"✓":String(i+1).padStart(2,"0")}</div>
+              <div style="flex:1;">
+                <div style="font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:${done?"#555":"#ddeeff"};text-decoration:${done?"line-through":"none"};">${ex.name}</div>
+                <div style="display:flex;gap:8px;margin-top:2px;">
+                  <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#00b4ff88;">${ex.sets}</span>
+                  <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#555;">${ex.muscle}</span>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:${done?"#00ff8888":"#ffd700"};">+${ex.xp}</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;">XP</div>
+              </div>
+            </div>
+            ${!done?`<div style="margin-top:12px;">
+              <button class="btn-complete" onclick="markExercise('${ex.name}',${ex.xp})">✓ SET COMPLETE [ +${ex.xp} XP ]</button>
+            </div>`:""}
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  </div>`;
+}
+
+function markExercise(name,xpVal){
+  if(state.workoutDone[name])return;
+  state.workoutDone[name]=true;
+  gainXp(xpVal);
+  startRestTimer();
+  if(isWorkoutComplete()){
+    state.streak+=1;
+    state.questsDoneToday["q1"]=true;
+    state.questsDone+=1;
+    gainXp(50);
+    setTimeout(showWinScreen,500);
+  }
+  saveState(); renderContent(); renderTopbar();
+}
+
+// ── DIET TAB ──────────────────────────────────────────────────────────────────
+function renderDiet(){
+  const totalCal=getTotalCal(), totalProtein=getTotalProtein();
+  const calPct=Math.min(totalCal/CAL_TARGET*100,100);
+  const protPct=Math.min(totalProtein/PROTEIN_TARGET*100,100);
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 8px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#00ff8855;">NUTRITION</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px;margin-top:2px;">DIET LOG</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 12px;">
+      ${[{label:"CALORIES",val:Math.round(totalCal),unit:`/ ${CAL_TARGET} kcal`,pct:calPct,color:"#ff6b00"},
+         {label:"PROTEIN", val:Math.round(totalProtein),unit:`/ ${PROTEIN_TARGET}g`,pct:protPct,color:"#00b4ff"}]
+        .map(s=>`<div class="sys-panel" style="padding:14px;">
+          <div class="scanline"></div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-bottom:4px;">${s.label}</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:${s.color};">${s.val}</div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-top:2px;">${s.unit}</div>
+          <div style="height:3px;background:#010c18;border-radius:2px;margin-top:8px;">
+            <div style="height:100%;width:${s.pct}%;background:${s.color};box-shadow:0 0 6px ${s.color}88;border-radius:2px;transition:width .6s;"></div>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div style="padding:0 14px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#00ff8888;margin-bottom:10px;">◆ FOOD SELECTION</div>
+      ${FOODS.map(f=>{
+        const cnt=state.foodLog[f.id]||0;
+        return`<div class="diet-card sys-panel" style="padding:12px 14px;margin-bottom:8px;border-color:${cnt>0?"#00ff8844":"#0a3a6e"};">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="flex:1;">
+              <div style="font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:${cnt>0?"#fff":"#aaa"};">${f.name}</div>
+              <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#555;">${f.unit} · ${f.cal} kcal · ${f.protein}g protein</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${cnt>0?`<button class="btn-red" style="padding:6px 10px;font-size:12px;" onclick="removeFood('${f.id}')">−</button>
+              <div style="font-family:'Orbitron',sans-serif;font-size:14px;color:#00b4ff;min-width:16px;text-align:center;">${cnt}</div>`:""}
+              <button class="btn-complete" style="width:auto;padding:6px 10px;font-size:12px;" onclick="addFood('${f.id}')">+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  </div>`;
+}
+
+function addFood(id){
+  state.foodLog[id]=(state.foodLog[id]||0)+1;
+  gainXp(5); saveState(); renderContent();
+}
+function removeFood(id){
+  if(!state.foodLog[id])return;
+  if(state.foodLog[id]<=1)delete state.foodLog[id];
+  else state.foodLog[id]--;
+  saveState(); renderContent();
+}
+
+// ── QUESTS TAB ────────────────────────────────────────────────────────────────
+function renderQuests(){
+  const allDone=isAllQuestsDone();
+  const groups=["STRENGTH","NUTRITION","CORE","HABIT"];
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 8px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#00b4ff55;">DAY ${state.day} — ${new Date().toLocaleDateString("en-GB")}</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px;margin-top:2px;">DAILY QUESTS</div>
+    </div>
+
+    ${allDone?`<div class="sys-panel" style="margin:0 14px 12px;padding:18px;text-align:center;border:1px solid #00ff8844;animation:alertIn .5s ease;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:5px;color:#00ff88;margin-bottom:6px;">MISSION COMPLETE</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:#ffd700;animation:winPulse 2s infinite;">ALL QUESTS DONE</div>
+    </div>`:""}
+
+    <div style="padding:0 14px;">
+      ${groups.map(grp=>{
+        const gq=DAILY_QUESTS.filter(q=>q.cat===grp);
+        if(!gq.length)return"";
+        const col=CAT_COLOR[grp];
+        return`<div style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div style="width:6px;height:6px;background:${col};border-radius:50%;box-shadow:0 0 8px ${col};"></div>
+            <div style="font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:3px;color:${col};">${grp}</div>
+            <div style="flex:1;height:1px;background:linear-gradient(90deg,${col}33,transparent);"></div>
+          </div>
+          ${gq.map(q=>{
+            const done=state.questsDoneToday[q.id];
+            const isExp=expandedQuest===q.id;
+            return`<div class="quest-item${done?" done":""}" onclick="toggleQuest('${q.id}')">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:22px;height:22px;border:1px solid ${done?"#00ff88":"#0a3a6e"};border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:${done?"#001a0e":"transparent"};transition:all .3s;">
+                  ${done?`<span style="color:#00ff88;font-size:14px;">✓</span>`:""}
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                    <span style="font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:${done?"#555":"#ddeeff"};text-decoration:${done?"line-through":"none"};">${q.title}</span>
+                    <span class="level-badge" style="color:${DIFF_COLOR[q.diff]};border-color:${DIFF_COLOR[q.diff]}44;font-size:8px;">${q.diff}</span>
+                  </div>
+                  <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:${done?"#444":"#4a7a9f"};">${q.desc}</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:${done?"#00ff8888":"#ffd700"};">+${q.xp}</div>
+                  <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;">XP</div>
+                </div>
+              </div>
+              ${isExp&&!done?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid #0a2a45;animation:fadeUp .2s ease;">
+                <button class="btn-complete" onclick="event.stopPropagation();completeQuest('${q.id}')">✓ QUEST COMPLETE [ +${q.xp} XP ]</button>
+              </div>`:""}
+            </div>`;
+          }).join("")}
+        </div>`;
+      }).join("")}
+    </div>
+  </div>`;
+}
+
+function toggleQuest(id){expandedQuest=expandedQuest===id?null:id;renderContent();}
+function completeQuest(qid){
+  if(state.questsDoneToday[qid])return;
+  const q=DAILY_QUESTS.find(x=>x.id===qid);
+  if(!q)return;
+  state.questsDoneToday[qid]=true;
+  state.questsDone+=1;
+  expandedQuest=null;
+  gainXp(q.xp);
+  if(isAllQuestsDone())setTimeout(showWinScreen,400);
+  saveState(); renderContent();
+}
+
+// ── STATS TAB ─────────────────────────────────────────────────────────────────
+function renderStats(){
+  const weights=state.weightLog.slice(-10);
+  const maxW=weights.length?Math.max(...weights.map(w=>w.weight)):65;
+  const minW=weights.length?Math.min(...weights.map(w=>w.weight)):55;
+  const range=maxW-minW||1;
+  const weightInput_val="";
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 8px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#ffd70088;">ANALYTICS</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px;margin-top:2px;">PROGRESS</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 14px 12px;">
+      ${[{icon:"🔥",label:"STREAK",val:state.streak,sub:"days"},
+         {icon:"⚡",label:"TOTAL XP",val:state.totalXp,sub:"pts"},
+         {icon:"🎯",label:"QUESTS",val:state.questsDone,sub:"done"}]
+        .map(s=>`<div class="sys-panel" style="padding:14px 10px;text-align:center;">
+          <div style="font-size:20px;margin-bottom:4px;">${s.icon}</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#fff;">${s.val}</div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-top:2px;">${s.sub}</div>
+        </div>`).join("")}
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:14px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#ffd70088;margin-bottom:12px;">◆ WEIGHT TRACKER</div>
+        ${weights.length>1?`<div style="height:80px;display:flex;align-items:flex-end;gap:4px;margin-bottom:12px;padding:0 4px;">
+          ${weights.map(w=>{
+            const h=((w.weight-minW)/range)*60+10;
+            return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:'Share Tech Mono',monospace;font-size:7px;color:#ffd700;">${w.weight}</div>
+              <div style="width:100%;height:${h}px;background:linear-gradient(180deg,#00b4ff,#0044aa88);border-radius:2px 2px 0 0;transition:height .5s ease;"></div>
+            </div>`;}).join("")}
+        </div>`:`<div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:#555;text-align:center;padding:20px 0;">Log weight entries to see graph</div>`}
+        <div style="display:flex;gap:8px;">
+          <input class="input-sys" id="weight-input" placeholder="Enter weight (kg)" style="flex:1;" onkeydown="if(event.key==='Enter')logWeight()"/>
+          <button class="btn-complete" style="width:auto;padding:10px 16px;flex-shrink:0;" onclick="logWeight()">LOG</button>
+        </div>
+        ${state.lastWeightEntry===todayStr()?`<div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:#00ff8888;margin-top:6px;">✓ Weight logged today</div>`:""}
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:14px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#00b4ff55;margin-bottom:12px;">◆ CHARACTER STATS</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          ${[{stat:"STR",val:Math.min(state.totalXp/300,100),color:"#00b4ff",note:"Workout XP"},
+             {stat:"VIT",val:Math.min(state.day/0.9,100),color:"#00ff88",note:"Days"},
+             {stat:"END",val:Math.min(state.streak*5,100),color:"#ff6b00",note:"Streak"}]
+            .map(s=>`<div style="background:#010c18;border:1px solid #0a2a45;border-radius:3px;padding:10px;">
+              <div style="font-family:'Orbitron',sans-serif;font-size:11px;color:${s.color};letter-spacing:2px;margin-bottom:6px;">${s.stat}</div>
+              <div style="height:4px;background:#0a1a2a;border-radius:2px;margin-bottom:5px;">
+                <div style="height:100%;width:${s.val}%;background:${s.color};box-shadow:0 0 6px ${s.color}88;border-radius:2px;"></div>
+              </div>
+              <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;">${Math.round(s.val)}/100</div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function logWeight(){
+  const inp=document.getElementById("weight-input");
+  if(!inp)return;
+  const w=parseFloat(inp.value);
+  if(!w||w<30||w>200)return;
+  state.weightLog.push({date:todayStr(),weight:w});
+  state.lastWeightEntry=todayStr();
+  gainXp(20); saveState(); renderContent();
+}
+
+// ── PROFILE TAB ───────────────────────────────────────────────────────────────
+function renderProfile(){
+  const cur=getCurrentLevel(), nxt=getNextLevel();
+  const xpFor=nxt?nxt.xpNeeded:99999;
+  const xpPct=getXpPct();
+  const wComplete=isWorkoutComplete(), allQ=isAllQuestsDone();
+  return`
+  <div style="padding-bottom:8px;">
+    <div style="padding:16px 16px 8px;">
+      <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:5px;color:#00b4ff55;">IDENTITY</div>
+      <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:3px;margin-top:2px;">PROFILE</div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div class="scanline"></div>
+      <div style="padding:20px 16px;text-align:center;">
+        <div style="width:72px;height:72px;border-radius:50%;background:#010c18;border:2px solid #00b4ff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;">⚡</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:#fff;letter-spacing:3px;">${state.name.toUpperCase()}</div>
+        <div class="rank-glow" style="font-family:'Orbitron',sans-serif;font-size:13px;color:#ffd700;letter-spacing:2px;margin-top:4px;">${cur.rank} · ${cur.title.toUpperCase()}</div>
+        <div style="margin:14px auto 0;max-width:240px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;">EXPERIENCE</span>
+            <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#00b4ff66;">${Math.round(xpPct)}%</span>
+          </div>
+          <div style="height:6px;background:#010c18;border:1px solid #0a2a45;border-radius:2px;overflow:hidden;">
+            <div style="height:100%;width:${xpPct}%;background:linear-gradient(90deg,#0044aa,#00b4ff);box-shadow:0 0 8px #00b4ff88;transition:width .6s;"></div>
+          </div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#555;margin-top:4px;">${state.totalXp} / ${xpFor} XP</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:14px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#aa88ff88;margin-bottom:12px;">◆ HABIT TRACKER</div>
+        ${[{label:"Workout",done:wComplete,icon:"🏋️"},
+           {label:"Diet Log",done:Object.keys(state.foodLog).length>0,icon:"🥗"},
+           {label:"Quests",done:allQ,icon:"⚔️"},
+           {label:"Water 8 glasses",done:!!state.questsDoneToday["q4"],icon:"💧"},
+           {label:"Sleep 7-8h",done:!!state.questsDoneToday["q5"],icon:"😴"}]
+          .map((h,i)=>`<div style="display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:${i<4?"1px solid #0a1a2a":"none"};">
+            <div style="font-size:18px;">${h.icon}</div>
+            <div style="flex:1;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;color:${h.done?"#fff":"#555"};">${h.label}</div>
+            <div style="width:22px;height:22px;border-radius:4px;background:${h.done?"#001a0e":"#010c18"};border:1px solid ${h.done?"#00ff88":"#0a2a45"};display:flex;align-items:center;justify-content:center;font-size:13px;color:#00ff88;">
+              ${h.done?"✓":""}
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:14px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#ffd70088;margin-bottom:12px;">◆ BADGES</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${BADGES.map(b=>{
+            const earned=b.cond(state);
+            return`<div class="badge-card" style="background:${earned?"#010c18":"#000308"};border:1px solid ${earned?"#00ff8844":"#0a2a45"};border-radius:4px;padding:12px;display:flex;align-items:center;gap:10px;opacity:${earned?1:0.4};">
+              <div style="font-size:24px;filter:${earned?"none":"grayscale(1)"};">${b.icon}</div>
+              <div>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:${earned?"#fff":"#555"};">${b.name}</div>
+                <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:${earned?"#00ff88":"#444"};">${earned?"EARNED":b.desc}</div>
+              </div>
+            </div>`;}).join("")}
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:0 14px 12px;" class="sys-panel">
+      <div style="padding:14px 16px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:8px;letter-spacing:4px;color:#00b4ff55;margin-bottom:12px;">◆ RANK ROADMAP</div>
+        ${LEVELS.map((l,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 0;opacity:${l.lvl<=state.level?1:0.35};border-bottom:${i<LEVELS.length-1?"1px solid #0a1a2a":"none"};">
+          <div style="width:30px;height:30px;border-radius:4px;background:${l.lvl<=state.level?"#001a3a":"#010c18"};border:1px solid ${l.lvl<=state.level?"#00b4ff":"#0a2a45"};display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:900;color:${l.lvl<=state.level?"#00b4ff":"#555"};flex-shrink:0;">${l.lvl}</div>
+          <div style="flex:1;">
+            <div style="font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:${l.lvl<=state.level?"#fff":"#555"};">${l.title}</div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#444;">${l.rank} · ${l.xpNeeded} XP</div>
+          </div>
+          ${l.lvl<state.level?`<div style="color:#00ff88;font-size:14px;">✓</div>`:""}
+          ${l.lvl===state.level?`<div style="font-family:'Orbitron',sans-serif;font-size:9px;color:#00b4ff;border:1px solid #00b4ff44;padding:3px 8px;border-radius:2px;">CURRENT</div>`:""}
+          ${l.lvl===state.level+1?`<div style="font-family:'Orbitron',sans-serif;font-size:9px;color:#ffd700;border:1px solid #ffd70044;padding:3px 8px;border-radius:2px;">NEXT</div>`:""}
+        </div>`).join("")}
+      </div>
+    </div>
+
+    <div style="padding:0 14px 16px;text-align:center;">
+      <button class="btn-red" style="font-size:9px;letter-spacing:2px;padding:10px 20px;" onclick="if(confirm('Reset all progress? This cannot be undone.')){localStorage.removeItem('${STORAGE_KEY}');location.reload();}">⚠ RESET ALL DATA</button>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
